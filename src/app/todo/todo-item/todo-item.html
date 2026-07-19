@@ -1,5 +1,5 @@
 <li>
-    <input type="checkbox" value="todo.done" (input)="toggle()" >
-    <span>{{todo().text}}</span>
+    <input type="checkbox" [checked]="todo().done" (change)="toggle()" >
+    <span [appStrikeThrough]="todo().done" >{{todo().text}}</span>
     <button (click)="remove()" >Delete Todo</button>
 </li>
