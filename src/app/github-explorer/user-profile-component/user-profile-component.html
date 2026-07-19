@@ -22,10 +22,10 @@
       <div class="profile-details">
         <p><strong>Location:</strong> {{ d.userDetails.location }}</p>
         <p><strong>Bio:</strong> {{ d.userDetails.bio }}</p>
-        <p><strong>Followers:</strong> {{ d.userDetails.followers }}</p>
-        <p><strong>Following:</strong> {{ d.userDetails.following }}</p>
+        <p><strong>Followers:</strong> {{ d.userDetails.followers | compactNumber}}</p>
+        <p><strong>Following:</strong> {{ d.userDetails.following | compactNumber}}</p>
         <p><strong>Company:</strong> {{ d.userDetails.company }}</p>
-        <p><strong>Public repos:</strong> {{ d.userDetails.publicRepos }}</p>
+        <p><strong>Public repos:</strong> {{ d.userDetails.publicRepos | compactNumber}}</p>
       </div>
 
       <h3>Repositories</h3>
