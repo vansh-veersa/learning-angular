@@ -1,6 +1,6 @@
 <div class="github-home">
   <h2>GitHub Explorer</h2>
-  <input type="text" [formControl]="searchControl" placeholder="Search for a user..." />
+  <input #searchInput type="text" [formControl]="searchControl" placeholder="Search for a user..." autofocus />
   @if(loading()) {
     <p>Loading...</p>
   } @else if (errorMessage()) {

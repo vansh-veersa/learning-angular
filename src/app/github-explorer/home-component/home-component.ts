@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { afterNextRender, Component, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, Validators } from '@angular/forms';
 import { debounceTime } from 'rxjs/internal/operators/debounceTime';
@@ -21,6 +21,7 @@ export class HomeComponent {
   githubApiService = inject(GithubApiService);
   errorMessage = signal<string | null>(null);
   loading = signal(false);
+  searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
   
   apiResponse = toSignal(
     this.searchControl.valueChanges.pipe(
@@ -40,6 +41,13 @@ export class HomeComponent {
     { initialValue: [] },
   );
   constructor() {
-    effect(()=>{console.log(this.apiResponse())})
+    effect(() => {
+      console.log(this.apiResponse());
+    });
+    afterNextRender(() => {
+      requestAnimationFrame(() => {
+        this.searchInput()?.nativeElement.focus();
+      });
+    });
   }
 }
